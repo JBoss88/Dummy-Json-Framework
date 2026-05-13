@@ -114,6 +114,35 @@ pytest tests/test_users.py::TestGetUser::test_status_is_200 -v
 
 ---
 
+## Docker
+
+You can run the full test suite inside a container without setting up a local Python environment.
+
+**Build the image**
+
+```bash
+docker build -t dummy-json-framework .
+```
+
+**Run the tests**
+
+```bash
+docker run --rm dummy-json-framework
+```
+
+To pass credentials at runtime instead of baking them into the image:
+
+```bash
+docker run --rm \
+  -e DEFAULT_USERNAME=emilys \
+  -e DEFAULT_PASSWORD=emilyspass \
+  dummy-json-framework
+```
+
+The `.dockerignore` excludes `.env`, `__pycache__`, `.pytest_cache`, `*.pyc`, and `.git` from the build context, so secrets are never copied into the image.
+
+---
+
 ## CI
 
 Tests run automatically on every push and pull request to `main` via GitHub Actions. The workflow installs dependencies and runs the full suite against the live DummyJSON API.
