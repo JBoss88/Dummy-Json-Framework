@@ -1,0 +1,15 @@
+venv/
+.env
+allure-results/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Pytest
+.pytest_cache/
+
+# Mac
+.DS_Store
